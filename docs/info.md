@@ -9,12 +9,12 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+When timer_start is asserted, the timer starts and counts up to a limit set in the regfile. Whether or not the timer loops can also be set in the regfile.
 
 ## How to test
 
-Explain how to use your project
+TBD: How SPI works
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Optional external SPI master
