@@ -109,17 +109,18 @@ endmodule // time_detector
 
 // Module that converts timer comparater outputs to channel outputs
 // Modes:
-//  2'b00: Step
-//  2'b01: Pulse
-//  2'b1X: Clock
+//  3'b00X: Step
+//  3'b01X: Pulse
+//  3'b1XX: Clock
+//  3'bXX0: Non-inverted output
+//  3'bXX1: Inverted output
 module channel_output #(parameter CLOCK_WIDTH = 12) (
 	input wire clk_i,
 	input wire rst_i,
 	input wire en_i,
 	
 	input wire comparator_i,
-	input wire channel_n_i,
-	input wire [1:0] channel_mode_i,
+	input wire [2:0] channel_mode_i,
 	input wire [CLOCK_WIDTH - 1:0] pulse_width_i,
 	
 	input wire reset_channel_i,
@@ -128,7 +129,7 @@ module channel_output #(parameter CLOCK_WIDTH = 12) (
 
 	// Output
 	logic channel_val;
-	assign channel_o = (channel_val & ((channel_mode_i == 0) ? 1'b1 : ~timer_reset_channel)) ^ channel_n_i;
+	assign channel_o = (channel_val & ((channel_mode_i[2:1] == 2'b0) ? 1'b1 : ~timer_reset_channel)) ^ channel_mode_i[0];
 	
 	// Output generator
 	always_ff @(posedge clk_i) begin
@@ -159,7 +160,7 @@ module channel_output #(parameter CLOCK_WIDTH = 12) (
 			if (reset_channel_i) begin
 				timer_val <= 0;
 			end else if (timer_val == pulse_width_i) begin
-				timer_val <= channel_mode_i[1] ? 0 : timer_val;
+				timer_val <= channel_mode_i[2] ? 0 : timer_val;
 			end begin
 				timer_val <= timer_val + 1;
 			end

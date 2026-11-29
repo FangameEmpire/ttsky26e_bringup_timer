@@ -26,7 +26,7 @@ module tt_um_bringup_timer (
 	assign rst = ~rst_n;
 	
 	// All output pins must be assigned. If not used, assign to 0.
-	assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
+	//assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
 	assign uio_out = 0;
 	assign uio_oe  = 0;
 
@@ -71,6 +71,22 @@ module tt_um_bringup_timer (
 	endgenerate
 	
 	// Output channel managers
-	//
+	genvar j;
+	generate
+		for (j = 0; j < NUM_CHANNELS; j = j + 1) begin : output_managers
+			channel_output channel_output_m (
+				.clk_i(clk),
+				.rst_i(rst),
+				.en_i(1'b1),
+				
+				.comparator_i(time_detected[j]),
+				.channel_mode_i(j),
+				.pulse_width_i(12'hABC),
+				
+				.reset_channel_i(timer_final),
+				.channel_o(uo_out[j])
+			);
+		end
+	endgenerate
 
 endmodule
