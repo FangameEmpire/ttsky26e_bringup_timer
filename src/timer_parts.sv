@@ -76,24 +76,6 @@ module loopable_timer #(parameter TIMER_WIDTH = 32) (
 
 endmodule // loopable_timer
 
-// Timer comparator that indicates when times are detected
-module time_detector_arrayed #(parameter NUM_CHANNELS = 8, TIMER_WIDTH = 32) (
-	input wire en_i,
-	input wire [TIMER_WIDTH - 1:0] time_i,
-	input wire [NUM_CHANNELS - 1:0] check_times_i [TIMER_WIDTH - 1:0],
-	output wire [NUM_CHANNELS - 1:0] time_detected_o
-);
-
-	// Output comparators
-	genvar i;
-	generate
-		for (i = 0; i < NUM_CHANNELS; i++) begin : comparators
-			assign time_detected_o[i] = (check_times_i[i] == time_i);
-		end
-	endgenerate
-
-endmodule // time_detector_arrayed
-
 // Timer comparator that indicates when a time is detected
 module time_detector #(TIMER_WIDTH = 32) (
 	input wire en_i,
